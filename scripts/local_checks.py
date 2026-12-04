@@ -42,7 +42,7 @@ def child_environment(environment: dict[str, str]) -> dict[str, str]:
 def environment_key(environment: dict[str, str]) -> str:
     return hashlib.sha256(json.dumps({
         key: value for key, value in child_environment(environment).items()
-        if key not in DISPLAY_ENV and not key.startswith(("__MISE_", "HERDR_", "PI_"))
+        if key not in DISPLAY_ENV and not key.startswith(("__MISE_", "REX_", "PI_"))
     }, sort_keys=True).encode()).hexdigest()
 
 
