@@ -26,9 +26,9 @@ backdrop-filter: blur(1rem);
 Key UI components:
 
 - **Top Pill Toolbar (`calendar-map-toolbar`)**:
-  - Author identity pill (`avatar` + handle).
-  - Centered trip picker dropdown (`<select data-calendar-map-trip-select>`): switch between `全部地点` (Global Locations Atlas) and `旅程回放` (Curated Journeys).
-  - Animated view mode switch (`calendar-mode-switch`): Smooth sliding pill indicator between **日历 (Calendar stream)** and **地图 (Map canvas)**.
+    - Author identity pill (`avatar` + handle).
+    - Centered trip picker dropdown (`<select data-calendar-map-trip-select>`): switch between `全部地点` (Global Locations Atlas) and `旅程回放` (Curated Journeys).
+    - Animated view mode switch (`calendar-mode-switch`): Smooth sliding pill indicator between **日历 (Calendar stream)** and **地图 (Map canvas)**.
 - **Floating Playback Card (`calendar-map-trip`)**: Bottom-left card housing segmented progress indicators, stop information, controls, and speed multipliers.
 - **Floating Details Drawer (`calendar-map-drawer`)**: Bottom-right slide-in panel showing deep stop narratives and mementos.
 
@@ -43,21 +43,21 @@ Rather than relying on static pins, the site runs an automated chronological pla
 #### Step Structure
 
 - **`intro`**:
-  - Displays title, date range, total days, stop count.
-  - Tilted Polaroid photo fan (3 cover images rotated at `-6deg`, `0deg`, `+6deg`).
-  - Frames global bounding box of the entire journey.
+    - Displays title, date range, total days, stop count.
+    - Tilted Polaroid photo fan (3 cover images rotated at `-6deg`, `0deg`, `+6deg`).
+    - Frames global bounding box of the entire journey.
 - **`day`**:
-  - Day transition banner: `第 {day} 天 · {date}`.
-  - Weather widget: e.g. `阴 · 16–21°C` with Lucide weather icon.
-  - Route sequence: e.g. `无为 → 南京 → 烟台港客运站`.
+    - Day transition banner: `第 {day} 天 · {date}`.
+    - Weather widget: e.g. `阴 · 16–21°C` with Lucide weather icon.
+    - Route sequence: e.g. `无为 → 南京 → 烟台港客运站`.
 - **`stop`**:
-  - Camera eases in (`easeTo`/`flyTo`) with smooth pitch and bearing to center on the stop.
-  - Active leg draws forward up to the stop.
-  - Displays stop essay/text, place chips, and photo cards.
-  - Autoplays Live Photo video clips if available.
+    - Camera eases in (`easeTo`/`flyTo`) with smooth pitch and bearing to center on the stop.
+    - Active leg draws forward up to the stop.
+    - Displays stop essay/text, place chips, and photo cards.
+    - Autoplays Live Photo video clips if available.
 - **`summary`**:
-  - Zooms out to the full journey bounding box.
-  - Aggregated metrics scorecard: `[ 7 天 ]  [ 18 条记录 ]  [ 12 个地点 ]  [ 142 张照片 ]  [ 2,890 公里 ]  [ 36 小时车程 ]`.
+    - Zooms out to the full journey bounding box.
+    - Aggregated metrics scorecard: `[ 7 天 ]  [ 18 条记录 ]  [ 12 个地点 ]  [ 142 张照片 ]  [ 2,890 公里 ]  [ 36 小时车程 ]`.
 
 #### Content-Aware Adaptive Dwell Algorithm
 
@@ -80,9 +80,9 @@ The route data contract differentiates transport modalities:
 
 - **`legModes`**: Array assigning transport modes per leg: `car`, `ferry`, `train`, `plane`.
 - **Route Styling**:
-  - `car`: Solid colored line tracking roads.
-  - `ferry`: Dashed nautical track (`line-dasharray: [2, 3]`).
-  - `plane`: Curved great-circle arc.
+    - `car`: Solid colored line tracking roads.
+    - `ferry`: Dashed nautical track (`line-dasharray: [2, 3]`).
+    - `plane`: Curved great-circle arc.
 - **Trailing Waypoints Animation**: Waypoint coordinates along each leg are progressively drawn as the camera travels.
 
 ### 4. Apple Live Photos (实况照片) Pipeline
@@ -117,5 +117,5 @@ The client script includes a browser-native video export tool:
 1. **Evolution from Ticket Atlas to Cinematic Playback**:
    Felicia's original model (`liuaaron.com`) focused on static ticket stubs. Hyoban demonstrates how to evolve this into a dynamic, temporal narrative where journeys play like documentaries while preserving mementos as stories.
 2. **Retain Felicia's Core Strengths**:
-   - Felicia's Go backend, SQLite storage, authorship safety (`authored_fields`), and single-step CLI ingestion remain untouched.
-   - The evolution takes place in the **data enrichment pipeline** (Live Photos, transport modes, weather) and the **public reader/desktop presentation layer**.
+    - Felicia's Go backend, SQLite storage, authorship safety (`authored_fields`), and single-step CLI ingestion remain untouched.
+    - The evolution takes place in the **data enrichment pipeline** (Live Photos, transport modes, weather) and the **public reader/desktop presentation layer**.

@@ -22,20 +22,20 @@ Micro-packages like `packages/felicia-renderers` (25 LOC) and `packages/felicia-
 **Consolidate the codebase into focused, high-cohesion applications and packages.**
 
 1. **Go Workspace (`go.work`):**
-   - `apps/felicia-core`: Pure domain models, value objects, and repository ports (no I/O).
-   - `apps/felicia-runtime`: Use-case workflows, intake coordination, and business logic.
-   - `apps/felicia-providers`: Concrete I/O adapters (SQLite persistence, Dawarich, Immich, local filesystem).
-   - `apps/felicia-publication`: Public projection compiler, sanitization, and artifact writer.
-   - `apps/felicia-server`: Local HTTP REST API server powering the admin studio.
-   - `apps/felicia-cli`: Canonical command-line tool for packaging, importing, and static compilation.
+    - `apps/felicia-core`: Pure domain models, value objects, and repository ports (no I/O).
+    - `apps/felicia-runtime`: Use-case workflows, intake coordination, and business logic.
+    - `apps/felicia-providers`: Concrete I/O adapters (SQLite persistence, Dawarich, Immich, local filesystem).
+    - `apps/felicia-publication`: Public projection compiler, sanitization, and artifact writer.
+    - `apps/felicia-server`: Local HTTP REST API server powering the admin studio.
+    - `apps/felicia-cli`: Canonical command-line tool for packaging, importing, and static compilation.
 
 2. **Frontend Applications:**
-   - `apps/felicia-admin`: The authoring studio (Svelte 5 SPA).
-   - `apps/felicia-public-site`: The public reader shell (Svelte 5 + MapLibre). Can connect to live `felicia-server` via `VITE_API_BASE` or load static JSON artifacts.
+    - `apps/felicia-admin`: The authoring studio (Svelte 5 SPA).
+    - `apps/felicia-public-site`: The public reader shell (Svelte 5 + MapLibre). Can connect to live `felicia-server` via `VITE_API_BASE` or load static JSON artifacts.
 
 3. **Frontend Packages:**
-   - `packages/felicia-model`: Headless domain contracts, DTO types, and static i18n catalogs (pure TypeScript, zero Svelte/DOM dependencies).
-   - `packages/felicia-reader`: The complete reader UI library, including Atlas theme and memento components.
+    - `packages/felicia-model`: Headless domain contracts, DTO types, and static i18n catalogs (pure TypeScript, zero Svelte/DOM dependencies).
+    - `packages/felicia-reader`: The complete reader UI library, including Atlas theme and memento components.
 
 ## Consequences
 

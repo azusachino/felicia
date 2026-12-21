@@ -18,16 +18,16 @@ Travel journals typically oscillate between chronological blog feeds (unstructur
 **Model travel around three core entities: Journeys, Visits, and Mementos.**
 
 1. **Journey (Spatial Index):**
-   - Represents a discrete trip with date bounds, title, and an orange route line drawn on a world map.
-   - The map serves as the primary visual index rather than a chronological feed.
+    - Represents a discrete trip with date bounds, title, and an orange route line drawn on a world map.
+    - The map serves as the primary visual index rather than a chronological feed.
 
 2. **Visit (Derived Spatial Anchor):**
-   - Following how Dawarich and Google Timeline model location (`points → tracks → visits @ places → trips`), a visit represents a dwell-time cluster along the GPS route.
-   - Multiple memories can stack at a single visit anchor.
+    - Following how Dawarich and Google Timeline model location (`points → tracks → visits @ places → trips`), a visit represents a dwell-time cluster along the GPS route.
+    - Multiple memories can stack at a single visit anchor.
 
 3. **Memento (Collectible Story Unit):**
-   - Physical paper tickets are dying, so mementos are `kind`-tagged data records (`transit`, `goods`, `live`, `stamp`, `receipt`, `souvenir`).
-   - Mementos render as collectible stubs along the journey route that animate open into an essay and photo gallery.
+    - Physical paper tickets are dying, so mementos are `kind`-tagged data records (`transit`, `goods`, `live`, `stamp`, `receipt`, `souvenir`).
+    - Mementos render as collectible stubs along the journey route that animate open into an essay and photo gallery.
 
 ## Consequences
 

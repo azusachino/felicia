@@ -57,11 +57,11 @@ flowchart TD
 > **So that** I feel like I'm traveling alongside them rather than staring at a static spreadsheet or pin map.
 
 - **Acceptance Criteria (TC-01.1)**:
-  - On first load, the map displays the entire trip bounding box with a subtle, dashed preview of the route (`#ff9b72` at 35% opacity).
-  - Pressing "Play" (or "Next") starts with the **Intro Card** (photo fan with 3 tilted polaroids, total distance, day count, and stop count).
-  - Transitioning from Intro to Day 1 smoothly zooms into the Day 1 starting sector with an easing duration of 800ms.
-  - The bottom-left card shows zero untranslated Chinese text (strictly matching Japanese or English based on `lang`).
-  - No redundant duplicate brand badge exists in the top-left; the floating HUD is clean and non-overlapping.
+    - On first load, the map displays the entire trip bounding box with a subtle, dashed preview of the route (`#ff9b72` at 35% opacity).
+    - Pressing "Play" (or "Next") starts with the **Intro Card** (photo fan with 3 tilted polaroids, total distance, day count, and stop count).
+    - Transitioning from Intro to Day 1 smoothly zooms into the Day 1 starting sector with an easing duration of 800ms.
+    - The bottom-left card shows zero untranslated Chinese text (strictly matching Japanese or English based on `lang`).
+    - No redundant duplicate brand badge exists in the top-left; the floating HUD is clean and non-overlapping.
 
 ### User Story 2 (US-02): Road-Snapping & Topographic Shoreline Alignment
 
@@ -70,9 +70,9 @@ flowchart TD
 > **So that** the path does not cut through ocean bays or plunge straight through mountains.
 
 - **Acceptance Criteria (TC-02.1)**:
-  - The dataset replaces the 99-point coarse polygon with a high-density, road-matched track (>11,000 OSRM points simplified to ~3,000 points with Douglas-Peucker $\epsilon = 0.00008$).
-  - The distance between Memento 0 (`Kujuppama Beach`, `[138.9807, 34.6667]`) and its corresponding route waypoint is **$< 50\text{ meters}$** (was previously 1.55 km!).
-  - As the route draws forward along the Sagami Bay coast, the line hugs the coastal highway on the topographic basemap.
+    - The dataset replaces the 99-point coarse polygon with a high-density, road-matched track (>11,000 OSRM points simplified to ~3,000 points with Douglas-Peucker $\epsilon = 0.00008$).
+    - The distance between Memento 0 (`Kujuppama Beach`, `[138.9807, 34.6667]`) and its corresponding route waypoint is **$< 50\text{ meters}$** (was previously 1.55 km!).
+    - As the route draws forward along the Sagami Bay coast, the line hugs the coastal highway on the topographic basemap.
 
 ### User Story 3 (US-03): Multi-Day Chromatic Segmentation
 
@@ -81,11 +81,11 @@ flowchart TD
 > **So that** I understand where Day 1 ended and where Day 2 began.
 
 - **Acceptance Criteria (TC-03.1)**:
-  - Day transition steps display the **Day Banner**: Date (`2026-08-01`), Weather (`Cloudy, 24°C`), and City Milestones (`Tokyo → Ito → Shimoda`).
-  - The route engine tracks `dayIndex` and renders:
-    - Previous days: solid subtle trail.
-    - Active day: vibrant neon core (`#ff7e47`, 4.5px) + Gaussian blur glow (`#ff9b72`, 10px, opacity 0.35).
-    - Future days: subtle dashed line (`line-dasharray: [2, 3]`).
+    - Day transition steps display the **Day Banner**: Date (`2026-08-01`), Weather (`Cloudy, 24°C`), and City Milestones (`Tokyo → Ito → Shimoda`).
+    - The route engine tracks `dayIndex` and renders:
+        - Previous days: solid subtle trail.
+        - Active day: vibrant neon core (`#ff7e47`, 4.5px) + Gaussian blur glow (`#ff9b72`, 10px, opacity 0.35).
+        - Future days: subtle dashed line (`line-dasharray: [2, 3]`).
 
 ### User Story 4 (US-04): Steady Camera Tracking with Heading Indicator & Dynamic Zoom Controls
 
@@ -95,11 +95,11 @@ flowchart TD
 > **So that** the perspective feels natural, easy to read, and gives me full control over regional vs local detail.
 
 - **Acceptance Criteria (TC-04.1)**:
-  - The map maintains steady North-up orientation (`bearing: 0, pitch: 0`) to prevent dizzying rotation and tile thrashing on winding coastal roads.
-  - The vehicle marker includes a dynamic forward arrow indicating driving bearing ($\theta = \text{bearing}(\text{prevCoord}, \text{currCoord})$) and day-tinted radar pulse.
-  - Camera follows the vehicle continuously at 60 FPS with generous left padding so the HUD never obscures the moving car.
-  - Interactive navigation controls (`NavigationControl`, `+` and `−`, compass) allow visitors to zoom in and out dynamically at any time.
-  - When the visitor manually zooms, the tracking loop preserves their preferred zoom level across subsequent legs.
+    - The map maintains steady North-up orientation (`bearing: 0, pitch: 0`) to prevent dizzying rotation and tile thrashing on winding coastal roads.
+    - The vehicle marker includes a dynamic forward arrow indicating driving bearing ($\theta = \text{bearing}(\text{prevCoord}, \text{currCoord})$) and day-tinted radar pulse.
+    - Camera follows the vehicle continuously at 60 FPS with generous left padding so the HUD never obscures the moving car.
+    - Interactive navigation controls (`NavigationControl`, `+` and `−`, compass) allow visitors to zoom in and out dynamically at any time.
+    - When the visitor manually zooms, the tracking loop preserves their preferred zoom level across subsequent legs.
 
 ### User Story 5 (US-05): Multi-Modal Discontinuous Transport (Ferry, Train, Flight)
 
@@ -108,8 +108,8 @@ flowchart TD
 > **So that** the playback pacing reflects the trip narrative.
 
 - **Acceptance Criteria (TC-05.1)**:
-  - Routes support `leg_mode` (`car` = solid line, `ferry` = dotted nautical line `[2, 4]`, `train` = railroad dash `[3, 3]`, `plane` = great-circle arc).
-  - In `RouteTimeline`, distance calculations between disconnected segments have a duration cost of zero ms, immediately picking up animation at the next embarkation point.
+    - Routes support `leg_mode` (`car` = solid line, `ferry` = dotted nautical line `[2, 4]`, `train` = railroad dash `[3, 3]`, `plane` = great-circle arc).
+    - In `RouteTimeline`, distance calculations between disconnected segments have a duration cost of zero ms, immediately picking up animation at the next embarkation point.
 
 ### User Story 6 (US-06): Home Endpoint Privacy Trimming
 
@@ -118,8 +118,8 @@ flowchart TD
 > **So that** my exact residence is never published publicly on the web.
 
 - **Acceptance Criteria (TC-06.1)**:
-  - Felicia's Go publication compiler enforces `routeTrimMeters = 200.0` and `publicCoordDecimals = 4` (proven by `compiler_test.go`).
-  - The road-matched dataset starts and ends at public expressway / transit hubs in Tokyo rather than residential doorsteps.
+    - Felicia's Go publication compiler enforces `routeTrimMeters = 200.0` and `publicCoordDecimals = 4` (proven by `compiler_test.go`).
+    - The road-matched dataset starts and ends at public expressway / transit hubs in Tokyo rather than residential doorsteps.
 
 ---
 

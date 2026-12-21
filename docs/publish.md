@@ -139,17 +139,18 @@ Two things decide whether intake produces anything:
   that never stops — a train ride, a drive — yields no stops, and therefore no
   mementos. `preprocess` reports success either way, so check the candidate
   counts rather than trusting the exit code alone.
+
 - **Photos without EXIF.** Photos without EXIF capture timestamps or GPS tags cannot
   be attached to the track automatically. Supply a `photos.jsonl` sidecar in the trip
   directory with explicit `at` timestamps and/or `coord` coordinates:
 
-  ```jsonl
-  {
-    "path": "IMG_0001.jpg",
-    "at": "2026-04-18T00:25:00Z",
-    "title": "Morning stop"
-  }
-  ```
+    ```jsonl
+    {
+      "path": "IMG_0001.jpg",
+      "at": "2026-04-18T00:25:00Z",
+      "title": "Morning stop"
+    }
+    ```
 
 ### 3. Author
 

@@ -21,13 +21,13 @@ Audits revealed that maintaining four independent art directions created massive
 **Consolidate the reader into a single flagship implementation: Atlas.**
 
 1. **Atlas as the Sole Reader:**
-   - Atlas (`journey rail → world route map → collectible stubs → memento story dialog`) directly embodies the core product vision.
-   - Secondary themes (Cabinet, Techo, Cartography, Tabi) are retired from active maintenance.
+    - Atlas (`journey rail → world route map → collectible stubs → memento story dialog`) directly embodies the core product vision.
+    - Secondary themes (Cabinet, Techo, Cartography, Tabi) are retired from active maintenance.
 2. **Eliminate Theme Registry & Switcher:**
-   - Delete dynamic theme registries and switcher navigation.
-   - Export `<Reader />` directly from `@felicia/reader`.
+    - Delete dynamic theme registries and switcher navigation.
+    - Export `<Reader />` directly from `@felicia/reader`.
 3. **Hash Deep-Linking:**
-   - Use URL hash anchors (`/#journey-<id>`, `/#memento-<id>`) for shareable deep links compatible with static hosting.
+    - Use URL hash anchors (`/#journey-<id>`, `/#memento-<id>`) for shareable deep links compatible with static hosting.
 
 ## Consequences
 

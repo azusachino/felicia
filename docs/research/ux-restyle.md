@@ -87,22 +87,22 @@ These were genuine taste decisions, left undecided from 2026-07-02 (author away)
 ADR-0031:
 
 1. **Layout / navigation model.** → **Decided: map-first, fixed entry.**
-   - _Index rail + detail_ (rejected) — left rail lists journeys → mementos
-     (photo-count badge, sort toggle), map center, paper detail panel. Proven (this is
-     liuaaron); fixes the dead entry structurally.
-   - _Map-first, fixed entry_ (**decided**) — keep the single right glass panel over a
-     full-bleed map, but land on a journey-overview card + a viewport-anchored index
-     toggle. Smallest change; keeps the map the hero.
-   - _Immersive scrollytelling_ (rejected) — scroll drives the camera along the route;
-     mementos surface as reached. Cinematic; biggest build.
+    - _Index rail + detail_ (rejected) — left rail lists journeys → mementos
+      (photo-count badge, sort toggle), map center, paper detail panel. Proven (this is
+      liuaaron); fixes the dead entry structurally.
+    - _Map-first, fixed entry_ (**decided**) — keep the single right glass panel over a
+      full-bleed map, but land on a journey-overview card + a viewport-anchored index
+      toggle. Smallest change; keeps the map the hero.
+    - _Immersive scrollytelling_ (rejected) — scroll drives the camera along the route;
+      mementos surface as reached. Cinematic; biggest build.
 
 2. **Signature open interaction.** → **Decided: shared-element morph.**
-   - _Shared-element morph_ (**decided**) — the map stub grows into the full stub in
-     the detail view; one continuous object. Best reinforces map-as-index.
-   - _Tear / unfold_ (rejected) — perforated stub tears along its dashed line to
-     reveal the essay. Tactile; thematically perfect for "warm paper is the system."
-   - _Flip_ (rejected) — front (stub face) → back (essay + photos). Cheapest to do
-     well.
+    - _Shared-element morph_ (**decided**) — the map stub grows into the full stub in
+      the detail view; one continuous object. Best reinforces map-as-index.
+    - _Tear / unfold_ (rejected) — perforated stub tears along its dashed line to
+      reveal the essay. Tactile; thematically perfect for "warm paper is the system."
+    - _Flip_ (rejected) — front (stub face) → back (essay + photos). Cheapest to do
+      well.
 
 ## Implications & next step
 
