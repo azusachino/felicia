@@ -39,9 +39,9 @@ Point mementos snap to the nearest **Dawarich visit**. But if a photo is taken a
 
 - **Constraint:** Hard snapping to the nearest spatial visit without checking temporal proximity leads to incorrect locations (e.g., photo taken on a train snapped to a station visited 2 hours later).
 - **Refinement:** Snapping uses a double-gated threshold:
-  1. **Temporal Match:** If the photo's timestamp falls within the `[arrive, depart]` window of a visit, snap to that visit.
-  2. **Spatial fallback:** If no visit overlaps temporally, find the nearest visit within a $500\text{m}$ radius. If no visit is found, fallback to the photo's raw EXIF coordinates and label the place as a standalone coord (e.g. `"Coords: Lat, Lng"`), treating it as a transient visit.
-  3. **Coords-Less Timezone Fallback:** If a photo has no EXIF coordinates and no matching visit, its timezone (`occurred_tz`) falls back to the default timezone defined at the Journey level (e.g. `Asia/Tokyo`).
+    1. **Temporal Match:** If the photo's timestamp falls within the `[arrive, depart]` window of a visit, snap to that visit.
+    2. **Spatial fallback:** If no visit overlaps temporally, find the nearest visit within a $500\text{m}$ radius. If no visit is found, fallback to the photo's raw EXIF coordinates and label the place as a standalone coord (e.g. `"Coords: Lat, Lng"`), treating it as a transient visit.
+    3. **Coords-Less Timezone Fallback:** If a photo has no EXIF coordinates and no matching visit, its timezone (`occurred_tz`) falls back to the default timezone defined at the Journey level (e.g. `Asia/Tokyo`).
 
 ### C. Geometry SRID
 
@@ -55,36 +55,37 @@ All spatial data operates strictly on **SRID 4326** (WGS 84), handled via PostGI
 By using **PostgreSQL 18** as our database foundation, we leverage modern, stable, and standards-compliant relational features to simplify application logic and optimize performance:
 
 1. **SQL/JSON Standard Functions:**
-   - Instead of relying on PG-specific legacy JSON operators (`#>`, `->>`), queries on `mementos.kind_data` utilize standard SQL/JSON functions (`JSON_VALUE`, `JSON_QUERY`, `JSON_EXISTS`). This aligns our schema queries with standard SQL and improves query planner optimization.
-   - Example query for transit mementos:
+    - Instead of relying on PG-specific legacy JSON operators (`#>`, `->>`), queries on `mementos.kind_data` utilize standard SQL/JSON functions (`JSON_VALUE`, `JSON_QUERY`, `JSON_EXISTS`). This aligns our schema queries with standard SQL and improves query planner optimization.
 
-     ```sql
-     SELECT id, JSON_VALUE(kind_data, '$.operator' RETURNING text) AS operator
-     FROM mementos
-     WHERE JSON_EXISTS(kind_data, '$.operator');
-     ```
+    - Example query for transit mementos:
+
+        ```sql
+        SELECT id, JSON_VALUE(kind_data, '$.operator' RETURNING text) AS operator
+        FROM mementos
+        WHERE JSON_EXISTS(kind_data, '$.operator');
+        ```
 
 2. **Advanced MERGE for Field-Scoped Upserts:**
-   - PostgreSQL 18's enhanced `MERGE` statement executes complex conditional upserts (our multi-axis "no-clobber" rule) in a single database transaction:
+    - PostgreSQL 18's enhanced `MERGE` statement executes complex conditional upserts (our multi-axis "no-clobber" rule) in a single database transaction:
 
-     ```sql
-     MERGE INTO mementos AS target
-     USING (VALUES ($1, $2, $3, $4, $5)) AS source(journey_id, source_ref, kind, geom, occurred_at)
-     ON target.journey_id = source.journey_id AND target.source_ref = source.source_ref
-     WHEN MATCHED AND NOT (target.authored_fields @> ARRAY['occurred_at']) THEN
-         UPDATE SET occurred_at = source.occurred_at, geom = source.geom, updated_at = NOW()
-     WHEN NOT MATCHED THEN
-         INSERT (journey_id, source_ref, kind, geom, occurred_at)
-         VALUES (source.journey_id, source.source_ref, source.kind, source.geom, source.occurred_at);
-     ```
+        ```sql
+        MERGE INTO mementos AS target
+        USING (VALUES ($1, $2, $3, $4, $5)) AS source(journey_id, source_ref, kind, geom, occurred_at)
+        ON target.journey_id = source.journey_id AND target.source_ref = source.source_ref
+        WHEN MATCHED AND NOT (target.authored_fields @> ARRAY['occurred_at']) THEN
+            UPDATE SET occurred_at = source.occurred_at, geom = source.geom, updated_at = NOW()
+        WHEN NOT MATCHED THEN
+            INSERT (journey_id, source_ref, kind, geom, occurred_at)
+            VALUES (source.journey_id, source.source_ref, source.kind, source.geom, source.occurred_at);
+        ```
 
-   - This guarantees atomic updates and eliminates check-then-write roundtrips in Go application logic.
+    - This guarantees atomic updates and eliminates check-then-write roundtrips in Go application logic.
 
 3. **Sequential UUIDv7 Keys:**
-   - Native PostgreSQL 18 supports highly-optimized sequential UUIDv7 generation for primary keys (e.g. `translations`, `mementos`). This provides natural chronological ordering for free and prevents B-Tree index fragmentation common to random UUIDv4.
+    - Native PostgreSQL 18 supports highly-optimized sequential UUIDv7 generation for primary keys (e.g. `translations`, `mementos`). This provides natural chronological ordering for free and prevents B-Tree index fragmentation common to random UUIDv4.
 
 4. **PostGIS Parallel Index Scanning:**
-   - PostGIS queries (such as route aggregation via `ST_Collect` and spatial proximity snapping) take full advantage of PostgreSQL 18's multi-worker parallel execution plans over GIST indexes.
+    - PostGIS queries (such as route aggregation via `ST_Collect` and spatial proximity snapping) take full advantage of PostgreSQL 18's multi-worker parallel execution plans over GIST indexes.
 
 ---
 
@@ -115,21 +116,21 @@ The v3 Techo landing page renders a map with representative place dots per journ
 
 - `GET /api/v1/journeys` returns a collection of journeys, where each item includes:
 
-  ```json
-  {
-    "slug": "2026-japan-spring",
-    "title": "日本春旅",
-    "memento_count": 14,
-    "representative_dots": [
-      { "coord": [139.76, 35.68], "label": "東京駅" },
-      { "coord": [135.5, 34.69], "label": "大阪" }
-    ]
-  }
-  ```
+    ```json
+    {
+      "slug": "2026-japan-spring",
+      "title": "日本春旅",
+      "memento_count": 14,
+      "representative_dots": [
+        { "coord": [139.76, 35.68], "label": "東京駅" },
+        { "coord": [135.5, 34.69], "label": "大阪" }
+      ]
+    }
+    ```
 
 - **Selection Heuristic:** The database derives these representative dots at query time by selecting up to 3 mementos per journey, ordered by:
-  1. The chronological order (`occurred_at ASC`).
-  2. Prioritizing distinct places over adjacent points.
+    1. The chronological order (`occurred_at ASC`).
+    2. Prioritizing distinct places over adjacent points.
 
 ### B. Language Fallbacks
 
@@ -157,9 +158,9 @@ To prevent duplicate storage and database noise on repeated imports:
 1. **Hash derivative first:** The importer fetches the original photo, resizes it, and strips EXIF tags.
 2. **Calculate SHA-256:** It hashes the _resulting derivative bytes_, producing a unique `content_hash`.
 3. **Deduplicate:**
-   - Query `memento_photos` for the `content_hash`.
-   - If it exists, link the new memento to the existing `object_key` and skip the R2 upload.
-   - If it does not exist, upload to R2 and insert a new photo record.
+    - Query `memento_photos` for the `content_hash`.
+    - If it exists, link the new memento to the existing `object_key` and skip the R2 upload.
+    - If it does not exist, upload to R2 and insert a new photo record.
 
 ### B. The Multi-Axis "No-Clobber" Rule
 
@@ -167,8 +168,8 @@ When the importer runs, it must never overwrite human-authored data.
 
 - **Fields (Field-Scoped):** If a field name is present in `authored_fields` (e.g. `['title', 'place']`), the importer skips updates to that field.
 - **Translations (Language-Scoped):**
-  - If `translations.provenance = 'machine'`, the importer is permitted to overwrite it (e.g. if the original Japanese text changed).
-  - If `translations.provenance = 'authored'`, the importer must preserve the text, even if the primary source text has updated.
+    - If `translations.provenance = 'machine'`, the importer is permitted to overwrite it (e.g. if the original Japanese text changed).
+    - If `translations.provenance = 'authored'`, the importer must preserve the text, even if the primary source text has updated.
 
 ---
 
@@ -211,21 +212,21 @@ To support a single-user publishing model (similar to `yihong0618/running_page`)
 ```
 
 1. **Database Engine (PostgreSQL 18 + PostGIS):**
-   - PostgreSQL 18 + PostGIS is the sole storage and spatial engine.
-   - All spatial operations (such as Douglas–Peucker simplification and spatial snapping to visits) are computed directly in the database layer.
+    - PostgreSQL 18 + PostGIS is the sole storage and spatial engine.
+    - All spatial operations (such as Douglas–Peucker simplification and spatial snapping to visits) are computed directly in the database layer.
 
 2. **Local Admin UI (`localhost`):**
-   - The user runs a command (`felicia admin`) locally to start a lightweight web server on their machine.
-   - They use the admin UI (`web/admin`) locally to edit essays, structure transit legs, and arrange photos, with edits stored in the configured PostgreSQL 18 database.
+    - The user runs a command (`felicia admin`) locally to start a lightweight web server on their machine.
+    - They use the admin UI (`web/admin`) locally to edit essays, structure transit legs, and arrange photos, with edits stored in the configured PostgreSQL 18 database.
 
 3. **Static Build Output (`felicia build`):**
-   - The compiler queries the PostgreSQL 18 database and outputs the entire public website into a static directory:
-     - Generates static JSON files representing the API tree (e.g., `/api/v1/journeys.json`, `/api/v1/journeys/<slug>.json`, `/api/v1/mementos.json`). The frontend fetches these static paths directly.
-     - Moves resized and EXIF-stripped image derivatives to `images/<content_hash>.jpg`.
-     - Emits the Svelte SPA production bundle.
+    - The compiler queries the PostgreSQL 18 database and outputs the entire public website into a static directory:
+        - Generates static JSON files representing the API tree (e.g., `/api/v1/journeys.json`, `/api/v1/journeys/<slug>.json`, `/api/v1/mementos.json`). The frontend fetches these static paths directly.
+        - Moves resized and EXIF-stripped image derivatives to `images/<content_hash>.jpg`.
+        - Emits the Svelte SPA production bundle.
 
 4. **GitHub Actions / Cron Automation:**
-   - Users can automate ingestion via GitHub Actions or local crons. A daily workflow triggers the Go CLI to pull GPX/visits from Dawarich and media from Immich, merges them, builds the static build directory, and deploys it to Cloudflare Pages or GitHub Pages for free.
+    - Users can automate ingestion via GitHub Actions or local crons. A daily workflow triggers the Go CLI to pull GPX/visits from Dawarich and media from Immich, merges them, builds the static build directory, and deploys it to Cloudflare Pages or GitHub Pages for free.
 
 ---
 

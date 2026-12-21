@@ -39,15 +39,15 @@ There is no automated LLM pre-fill of metadata. Curation is fully driven by the 
 
 1. **Initialize Journey:** The user inputs the title, slug, and date range. Felicia fetches the simplified Dawarich route and Immich photos.
 2. **Split Workspace:**
-   - **Left Pane (Map):** Shows the dark map with the orange route line.
-   - **Right Pane (Tray):** Shows a grid of all synced photos from Immich for that trip date range.
+    - **Left Pane (Map):** Shows the dark map with the orange route line.
+    - **Right Pane (Tray):** Shows a grid of all synced photos from Immich for that trip date range.
 3. **Drag and Placement:**
-   - The user drags a photo from the tray.
-   - The locator dot snaps magnetically along the orange route track on the map.
-   - Dropping the photo opens the manual form drawer.
+    - The user drags a photo from the tray.
+    - The locator dot snaps magnetically along the orange route track on the map.
+    - Dropping the photo opens the manual form drawer.
 4. **Form Curation:**
-   - The user selects the memento template kind (`transit`, `receipt`, `goods`, `stamp`, `live`).
-   - The user inputs details (vendor, price, essay) manually.
-   - On save, the memento is published.
+    - The user selects the memento template kind (`transit`, `receipt`, `goods`, `stamp`, `live`).
+    - The user inputs details (vendor, price, essay) manually.
+    - On save, the memento is published.
 5. **Adjusting Snaps:**
-   - If the photo's EXIF timestamp is incorrect or missing, the user can manually drag the published memento dot to position it at the correct place (e.g., a specific train station) along the route.
+    - If the photo's EXIF timestamp is incorrect or missing, the user can manually drag the published memento dot to position it at the correct place (e.g., a specific train station) along the route.

@@ -91,26 +91,30 @@ agent decide them alone again.
    a Three.js-flavored version of that one function, not a rewrite of the sequencer, the
    timers, or the `d3-geo` distance math.
 
-   If 3D wins, the _which library_ question still needs its own answer. A first comparison
-   pass named Phaser 4 (2D engine), Excalibur.js (2D engine), PixiJS (2D renderer), Babylon.js
-   (3D engine, "batteries-included"), PlayCanvas (3D engine + editor), Three.js (3D renderer,
-   "you build the engine layer"), and Cocos Creator (2D/3D engine) as options. That comparison
-   was generic, though — it doesn't weigh the one constraint this project actually has: the
-   character has to render as a supplementary layer _inside MapLibre's own WebGL canvas_
-   (`CustomLayerInterface`), not own the page or its own runtime loop. That rules out the
-   full-engine options (Phaser, Cocos, PlayCanvas's own editor/runtime) by construction, not
-   preference — they're built to own the canvas and the game loop themselves. Three.js and
-   Babylon.js both work embedded as a library inside someone else's render loop; between those
-   two, "batteries-included" cuts both ways for a from-zero learner — more built-in tooling to
-   lean on, but also more to learn before the first triangle renders. Not decided here.
+    If 3D wins, the _which library_ question still needs its own answer. A first comparison
+    pass named Phaser 4 (2D engine), Excalibur.js (2D engine), PixiJS (2D renderer), Babylon.js
+    (3D engine, "batteries-included"), PlayCanvas (3D engine + editor), Three.js (3D renderer,
+    "you build the engine layer"), and Cocos Creator (2D/3D engine) as options. That comparison
+    was generic, though — it doesn't weigh the one constraint this project actually has: the
+    character has to render as a supplementary layer _inside MapLibre's own WebGL canvas_
+    (`CustomLayerInterface`), not own the page or its own runtime loop. That rules out the
+    full-engine options (Phaser, Cocos, PlayCanvas's own editor/runtime) by construction, not
+    preference — they're built to own the canvas and the game loop themselves. Three.js and
+    Babylon.js both work embedded as a library inside someone else's render loop; between those
+    two, "batteries-included" cuts both ways for a from-zero learner — more built-in tooling to
+    lean on, but also more to learn before the first triangle renders. Not decided here.
+
 2. **Palette.** Not locked. Whatever the map/cat/chrome share, it needs to be stated once and
    checked everywhere, not picked per-component.
+
 3. **Character design.** Proportions, pose count (continuous rig vs. discrete sprite frames
    like a real pixel-art runner would use), and outline treatment are all open.
+
 4. **Map treatment.** The _technique_ (strip real style layers, flat recolor, add outline
    layers) is proven and worth keeping regardless of which palette wins — see
    `docs/tutorials/maplibre/00-a-real-map-isnt-the-only-map-a-vector-style-can-draw.md` in
    harus-workstation. The specific colors applied through it are not locked.
+
 5. **UI chrome language.** The pixel-bordered/hard-shadow treatment built in the reactive pass
    is a candidate, not a decision — it should be judged against whatever palette/character
    direction gets picked, not kept by default because it's already written.

@@ -198,35 +198,35 @@ sequenceDiagram
 #### Detailed Pipeline Stages
 
 1. **Validation & Discovery**:
-   - Confirms `--dir` exists.
-   - Finds `route.gpx` (or `Timeline.json`) and the `photos/` subdirectory.
-   - Loads `photos.jsonl` if present.
+    - Confirms `--dir` exists.
+    - Finds `route.gpx` (or `Timeline.json`) and the `photos/` subdirectory.
+    - Loads `photos.jsonl` if present.
 
 2. **Track Processing**:
-   - Parses GPS track points into `orb.MultiLineString`.
-   - Computes overall bounding box and time boundaries (`date_start`, `date_end`).
+    - Parses GPS track points into `orb.MultiLineString`.
+    - Computes overall bounding box and time boundaries (`date_start`, `date_end`).
 
 3. **Media Hashing & Blob Storage**:
-   - For each photo in `photos/`, computes the SHA-256 digest of original bytes.
-   - Saves to `media/<sha256>/original.<ext>` using `BlobStore.Put` if not already present.
-   - Extracts EXIF data (orientation, camera, lens, focal length, capture time, GPS). Merges with `photos.jsonl` data.
+    - For each photo in `photos/`, computes the SHA-256 digest of original bytes.
+    - Saves to `media/<sha256>/original.<ext>` using `BlobStore.Put` if not already present.
+    - Extracts EXIF data (orientation, camera, lens, focal length, capture time, GPS). Merges with `photos.jsonl` data.
 
 4. **Candidate Generation**:
-   - Evaluates speed drops and dwell times along the GPS track.
-   - Groups photos taken in close proximity to dwell points.
-   - Synthesizes `DraftPlan` containing proposed `tb_stop_candidates`.
+    - Evaluates speed drops and dwell times along the GPS track.
+    - Groups photos taken in close proximity to dwell points.
+    - Synthesizes `DraftPlan` containing proposed `tb_stop_candidates`.
 
 5. **Atomic Database Staging**:
-   - Opens connection to `felicia.sqlite` with WAL mode enabled.
-   - Begins transaction:
-     - Upserts journey record in `tb_journeys`.
-     - Applies `ApplyIngestJourneyPatch` for `gps_route` and `source_ref`.
-     - Inserts photo records into `tb_photos`.
-     - Upserts stop candidates into `tb_stop_candidates`.
-   - Commits transaction.
+    - Opens connection to `felicia.sqlite` with WAL mode enabled.
+    - Begins transaction:
+        - Upserts journey record in `tb_journeys`.
+        - Applies `ApplyIngestJourneyPatch` for `gps_route` and `source_ref`.
+        - Inserts photo records into `tb_photos`.
+        - Upserts stop candidates into `tb_stop_candidates`.
+    - Commits transaction.
 
 6. **Structured Summary Output**:
-   - Emits a machine-readable JSON payload to stdout:
+    - Emits a machine-readable JSON payload to stdout:
 
 ```json
 {
@@ -289,13 +289,13 @@ CREATE TABLE tb_mementos (
 ### Ingestion Rules
 
 1. **New Record Seeding**:
-   - When a journey or stop candidate is ingested for the first time, all fields are populated by the automated pipeline, and `authored_fields` is set to `[]`.
+    - When a journey or stop candidate is ingested for the first time, all fields are populated by the automated pipeline, and `authored_fields` is set to `[]`.
 2. **Masking on User Edit**:
-   - Whenever the author edits a field in the Desktop Studio (e.g., changes `title`, writes an `essay`, customizes `label`, or marks a candidate `state` as `'kept'`), the server/desktop runtime appends that field name to `authored_fields`.
+    - Whenever the author edits a field in the Desktop Studio (e.g., changes `title`, writes an `essay`, customizes `label`, or marks a candidate `state` as `'kept'`), the server/desktop runtime appends that field name to `authored_fields`.
 3. **Selective Update on Re-Ingest**:
-   - During re-ingest, the SQL update statements check the existing `authored_fields` array.
-   - Any field listed in `authored_fields` is **preserved exactly as written by the human**.
-   - Only fields absent from `authored_fields` (e.g., newly calculated GPS points, updated route bounding boxes, newly attached photos) are updated.
+    - During re-ingest, the SQL update statements check the existing `authored_fields` array.
+    - Any field listed in `authored_fields` is **preserved exactly as written by the human**.
+    - Only fields absent from `authored_fields` (e.g., newly calculated GPS points, updated route bounding boxes, newly attached photos) are updated.
 
 ```sql
 -- Conceptual SQLite update honoring the authored_fields mask:
@@ -316,9 +316,9 @@ WHERE id = :journey_id;
 ```
 
 4. **Candidate Review Protection**:
-   - If an author has reviewed a stop candidate and updated its `state` (`'kept'`, `'ignored'`, `'merged'`), re-ingest will never reset its state to `'proposed'`.
+    - If an author has reviewed a stop candidate and updated its `state` (`'kept'`, `'ignored'`, `'merged'`), re-ingest will never reset its state to `'proposed'`.
 5. **Essays and Mementos are Untouched**:
-   - Hand-crafted mementos and personal essays are strictly author-domain objects and are completely ignored by the intake patcher.
+    - Hand-crafted mementos and personal essays are strictly author-domain objects and are completely ignored by the intake patcher.
 
 ---
 
@@ -362,15 +362,15 @@ The author launches Felicia Desktop Studio:
 - The desktop opens `~/.felicia/felicia.sqlite` immediately.
 - The new journey *"2026-10-hakone"* appears in the sidebar library.
 - The author opens the journey:
-  - The map displays the orange GPS track winding up the Hakone mountains.
-  - The stop candidate panel displays 18 proposed pins.
+    - The map displays the orange GPS track winding up the Hakone mountains.
+    - The stop candidate panel displays 18 proposed pins.
 - The author:
-  - Discards 4 minor traffic stops (`ignored`).
-  - Merges the two cable car station waypoints (`merged`).
-  - Promotes the Hakone Open-Air Museum stop to a memento (`kept` -> create memento).
-  - Selects the memento type: **Ticket Stub**, attaches the photo of the admission ticket, and sets the price to `¥1,600`.
-  - Writes a 3-paragraph personal reflection about the outdoor sculptures in the autumn rain.
-  - Changes the journey title to *"Autumn Mist in Hakone"*.
+    - Discards 4 minor traffic stops (`ignored`).
+    - Merges the two cable car station waypoints (`merged`).
+    - Promotes the Hakone Open-Air Museum stop to a memento (`kept` -> create memento).
+    - Selects the memento type: **Ticket Stub**, attaches the photo of the admission ticket, and sets the price to `¥1,600`.
+    - Writes a 3-paragraph personal reflection about the outdoor sculptures in the autumn rain.
+    - Changes the journey title to *"Autumn Mist in Hakone"*.
 
 ### Step 4: Late Photo Enrichment
 

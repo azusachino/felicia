@@ -39,6 +39,7 @@ where you author _essays / photo curation / animation_. The importer is **field-
 
 - **The CLI is the only intake tool for agents:**
   - AI agents interact with Felicia intake strictly via `felicia-cli`. Never invoke or look for Python wrappers.
+
   - To ingest a trip into the user's unified workspace (`~/.felicia` or `$FELICIA_WORKSPACE`):
 
     ```sh
@@ -46,7 +47,9 @@ where you author _essays / photo curation / animation_. The importer is **field-
     ```
 
   - The trip folder contract (`docs/contracts/trip-folder-contract.md`) accepts `route.gpx` (or `timeline.json`), `photos/`, and optional `photos.jsonl` sidecars.
+
   - `felicia-cli` performs candidate generation, content-addressed media ingestion into the blob store, and transactional SQLite drafting in a single step with full authorship protection.
+
   - Visual review and essay authoring are handled interactively in the Desktop Studio (`make desktop`) or Web Admin (`make admin`).
 
 ### Current layout
@@ -200,14 +203,18 @@ One classification standard for the open ledger. Three competing title schemes
 - **Title:** `R<n>: <lowercase summary>`, where `R0`–`R5` is the roadmap milestone
   from [`docs/roadmap.md`](docs/roadmap.md). No other prefix. Priority and type live
   in labels, never in the title.
+
 - **Milestone:** every issue carries its `R<n>` milestone — this is the coarse
   ordering, and it is what makes milestone completion percentages true.
+
 - **Type label** (exactly one): `type:epic` (milestone umbrella), `type:feature`,
   `type:defect` (shipped behavior contradicts a binding contract), `type:decision`
   (needs an ADR or a joint call first).
+
 - **Priority label** (exactly one): `prio:P0` breaks a stated invariant or destroys
   data · `prio:P1` blocks the documented end-to-end journey · `prio:P2` real gap with
   a workaround · `prio:P3` correctness/polish, nobody blocked.
+
 - **Work order:** milestone ascending, then priority ascending. Query it, don't guess:
 
   ```text
@@ -218,5 +225,6 @@ One classification standard for the open ledger. Three competing title schemes
   doc↔issue trace in [`pages-v1-epic.md`](docs/roadmap/pages-v1-epic.md). They carry
   milestones but are not retitled. Epic-local `M1`–`M4` numbering stays scoped to its
   epic doc and never appears in an issue title.
+
 - A `type:defect` body cites the contract it violates (ADR, `docs/contracts/*`, or
   AGENTS.md) plus `file:line` evidence. Without that citation it is a `type:feature`.

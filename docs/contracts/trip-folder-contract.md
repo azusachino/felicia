@@ -235,8 +235,8 @@ sequenceDiagram
 1. **Stage incoming files**:
    Create a dedicated directory under `~/Trips/<slug>` or the project's staging area. Move the recorded GPS track to `route.gpx` and move all images into a `photos/` subdirectory.
 2. **Synthesize `photos.jsonl` (optional)**:
-   - For photos lacking EXIF timestamps or GPS tags, align them against the GPX track timeline or user notes.
-   - For scanned transit stubs, tickets, or restaurant receipts, extract text via OCR and provide initial titles or timestamps in `photos.jsonl`.
+    - For photos lacking EXIF timestamps or GPS tags, align them against the GPX track timeline or user notes.
+    - For scanned transit stubs, tickets, or restaurant receipts, extract text via OCR and provide initial titles or timestamps in `photos.jsonl`.
 3. **Execute single-step ingest**:
    Invoke `felicia-cli journey ingest --dir <path>`. Ensure `--workspace` points to the user's active workspace (or let it default to `~/.felicia`).
 4. **Inspect output**:

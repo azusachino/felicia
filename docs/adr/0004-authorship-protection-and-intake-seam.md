@@ -21,19 +21,19 @@ Early importer implementations risked clobbering manual edits whenever a trip wa
 **Enforce a strict architectural boundary between ingest writes and authoring writes.**
 
 1. **Auto-Ingest Seeds; It Never Clobbers:**
-   - The initial import creates records and populates automated fields (timestamps, raw route, photo dimensions).
-   - Re-import updates only unauthored fields and never overwrites fields claimed by the author.
-   - Package photos take the same boundary: the ingest photo write seeds caption and order on first import, but a re-import preserves the stored caption, order and memento assignment, updating only source-owned metadata such as the content hash and video companion linkage (`UpsertIngestPhoto`, never the authoring `UpsertPhoto`).
+    - The initial import creates records and populates automated fields (timestamps, raw route, photo dimensions).
+    - Re-import updates only unauthored fields and never overwrites fields claimed by the author.
+    - Package photos take the same boundary: the ingest photo write seeds caption and order on first import, but a re-import preserves the stored caption, order and memento assignment, updating only source-owned metadata such as the content hash and video companion linkage (`UpsertIngestPhoto`, never the authoring `UpsertPhoto`).
 2. **Server Owns the Authored Mask:**
-   - The server maintains `authored_fields` masks on journeys, mementos, and stop candidates.
-   - When an author edits a field in the Admin GUI, the server automatically adds that field to the authored mask; clients cannot blank or clear the mask.
+    - The server maintains `authored_fields` masks on journeys, mementos, and stop candidates.
+    - When an author edits a field in the Admin GUI, the server automatically adds that field to the authored mask; clients cannot blank or clear the mask.
 3. **Atomic Concurrency & Revisions:**
-   - Mementos and stop candidates use revision numbers (`expected_revision`) to prevent write conflicts.
-   - Journey ingest is atomic, preventing race conditions between concurrent imports and manual edits.
+    - Mementos and stop candidates use revision numbers (`expected_revision`) to prevent write conflicts.
+    - Journey ingest is atomic, preventing race conditions between concurrent imports and manual edits.
 4. **Local journey import has mixed, explicit intent (Issue #134):**
-   - The import creates or authors the journey identity and user-entered metadata (`slug`, `title`, and `place`) through the authoring write, which claims the standard journey authoring fields and preserves the stored authored mask.
-   - The GPX-derived `source_ref` and `gps_route` are source data, not authoring fields. They are applied afterward through `ApplyIngestJourneyPatch`, so an existing authored route remains protected by the normal ingest rule.
-   - Keeping the existing route in the authoring save avoids clearing it before the ingest patch can enforce that rule.
+    - The import creates or authors the journey identity and user-entered metadata (`slug`, `title`, and `place`) through the authoring write, which claims the standard journey authoring fields and preserves the stored authored mask.
+    - The GPX-derived `source_ref` and `gps_route` are source data, not authoring fields. They are applied afterward through `ApplyIngestJourneyPatch`, so an existing authored route remains protected by the normal ingest rule.
+    - Keeping the existing route in the authoring save avoids clearing it before the ingest patch can enforce that rule.
 
 ## Consequences
 

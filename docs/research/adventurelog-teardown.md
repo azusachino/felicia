@@ -73,10 +73,10 @@ BrightCoding writeup:
   because there's no separate admin app.
 - The map **auto-fits bounds** to show all currently-filtered markers.
 - Collections (itineraries) with start/end dates get a dedicated \*\*trip map
-  - chronological timeline view\*\* — v0.10 specifically added "chronologically
-    accurate map and timeline view showing adventures in the right order,"
-    i.e. only inside a dated collection does browsing become time-ordered; the
-    top-level view is filter-driven, not date-driven.
+    - chronological timeline view\*\* — v0.10 specifically added "chronologically
+      accurate map and timeline view showing adventures in the right order,"
+      i.e. only inside a dated collection does browsing become time-ordered; the
+      top-level view is filter-driven, not date-driven.
 - Three view modes are offered for a collection: itinerary list, map view,
   calendar view — not one fused index+map+detail like liuaaron.
 
