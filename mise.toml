@@ -6,10 +6,8 @@ go = "1.27"
 bun = "1.5"
 node = "26.15"
 python = "3.14"
-uv = "0.13"
-# golangci-lint stays 2.15 while mise 2026.11.6's Sigstore TUF client cannot verify
-# 2.16.0's attestations (nixpkgs-unstable still packages 2026.11.6).
-golangci-lint = "2.15"
+uv = "0.14"
+golangci-lint = "2.16"
 rumdl = "0.4"
 
 [env]
